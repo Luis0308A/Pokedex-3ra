@@ -63,37 +63,23 @@ app/src/main/java/com/luis/pokedexm3/
         └── Theme.kt
 ```
 
----
+## 2. Tres Propuestas de Mejora Resueltas
 
-## 2. Bocetos, Wireframes y Mockups
-
-| Boceto (Sketch) | Esquema Estructural (Wireframe) | Maquetado Visual (Mockup M3) |
-| :---: | :---: | :---: |
-| ![Boceto Pokédex](docs/design/01-sketch-pokedex.png) | ![Wireframe Pokédex](docs/design/02-wireframe-pokedex.png) | ![Mockup Material 3](docs/design/03-mockup-material3.png) |
-
-Boceto (Sketch): Definición inicial de cabecera, campo de búsqueda, selector desplegable y cuadrícula de dos columnas.
-Wireframe: Estructura en escala de grises para validar proporciones, márgenes y jerarquía antes del color.
-Mockup (Material 3 y Material You): Aplicación de superficies elevadas, esquinas redondeadas y paleta dinámica adaptable.
-
----
-
-## 3. Tres Propuestas de Mejora Resueltas
-
-### 3.1 Mejora a la Interfaz (Material 3, Material You y Estados de UI)
+### 2.1 Mejora a la Interfaz (Material 3, Material You y Estados de UI)
 Problema: Los esquemas fijos no aprovechan la paleta del sistema en Android 12+ y las búsquedas sin coincidencias carecen de acciones rápidas.
 Solución: Integración de `dynamicLightColorScheme` y `dynamicDarkColorScheme` en `API 31+` con respaldo de alto contraste, conmutador de tema claro/oscuro, indicador de origen (`Caché local` / `Servidor actualizado`) y estado vacío con botón para restablecer filtros.
 
-### 3.2 Filtrado de Búsquedas y Llenado Dinámico del Spinner
+### 2.2 Filtrado de Búsquedas y Llenado Dinámico del Spinner
 Problema: Las búsquedas literales dificultan encontrar Pokémon por nombre parcial o número (`25`, `025`, `#025`), y las opciones del selector pueden repetirse o desfasarse respecto a los datos cargados.
 Solución: Normalización de texto (`trim().lowercase().removePrefix("#")`), coincidencia por nombre o ID numérico y llenado automático del selector (`ExposedDropdownMenu`) con `"Todos"` seguido de los tipos únicos y ordenados alfabéticamente del catálogo.
 
-### 3.3 Caché Local y Actualización Controlada desde el Servidor
+### 2.3 Caché Local y Actualización Controlada desde el Servidor
 Problema: Consultar la red en cada apertura o cambio de estado genera esperas innecesarias y deja la interfaz sin datos si falla la conexión.
 Solución: Implementación de `PokemonCacheStore` con tiempo de vida (`TTL`) y `PokemonRepository` bajo estrategia Cache-First: sirve primero la caché vigente, actualiza desde el servidor al forzar sincronización o expirar el `TTL`, y mantiene la última caché conocida como respaldo ante errores.
 
 ---
 
-## 4. Código Fuente Completo (Android Studio — Kotlin / Compose)
+## 3. Código Fuente Completo (Android Studio — Kotlin / Compose)
 
 ### `PokemonItem.kt`
 ```kotlin
@@ -699,12 +685,5 @@ class MainActivity : ComponentActivity() {
 }
 ```
 
----
-
-## 5. Vistas de Emulador / Dispositivo Real
-
-| Modo Claro (Material You) | Filtro por Tipo (Spinner) | Modo Oscuro y Caché Local |
-| :---: | :---: | :---: |
-| ![Modo Claro](docs/screenshots/01-emulator-light.png) | ![Filtro Tipo](docs/screenshots/02-emulator-filter.png) | ![Modo Oscuro](docs/screenshots/03-emulator-dark.png) |
 
 ---
